@@ -105,5 +105,6 @@ Both native architectures must pass the current core checks and strict pair
 validation. Publication rechecks Qt compatibility, signs the exact bytes, uploads
 and verifies a draft, and publishes only with the required authorization.
 Existing tags/assets are never replaced. Failed candidates leave the last release
-available. Source updates run approximately every two weeks, with intervening Qt
-compatibility checks; see [operations and installation](../README.md).
+available. Source updates target a five-day cadence, selecting a new snapshot at
+the first Monday/Wednesday/Friday check in each five-day window, with intervening
+Qt compatibility checks; see [operations and installation](../README.md).

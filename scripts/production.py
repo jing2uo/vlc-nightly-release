@@ -91,9 +91,13 @@ def latest_production(releases,repository,load):
 
 
 def scheduled_pin(releases,repository,today,load):
-    if ((today-date(2026,11,2)).days//7)%2==0:return ''
+    # Match the Monday/Wednesday/Friday source schedule, including delayed runs.
+    while today.weekday() not in (0,2,4):today-=timedelta(days=1)
+    previous=today-timedelta(days=3 if today.weekday()==0 else 2)
+    epoch=date(2026,11,2)
+    if (today-epoch).days//5>(previous-epoch).days//5:return ''
     data=latest_production(releases,repository,load)
-    return data['upstream_sha'] if data else '' # Initialize on the weekly schedule.
+    return data['upstream_sha'] if data else '' # Initialize on the source schedule.
 
 
 def runtime_baseline(releases,repository,load,directory):
@@ -120,9 +124,10 @@ if __name__=='__main__':
             print(artifact['id'])
         elif a.mode=='prepare':print(prepare(a.value,a.repository,a.source_run)['version'])
         else:
-            # Weekly polling; every second Monday selects a new VLC snapshot.
-            # Off-weeks retain the latest production source but resolve current
-            # SDK/Qt identities so an ABI change can trigger an urgent rebuild.
+            # Poll Monday/Wednesday/Friday; the first check in each five-day
+            # window selects a new VLC snapshot. Other checks retain the latest
+            # production source but resolve current SDK/Qt identities so an ABI
+            # change can trigger an urgent rebuild.
             releases=api(f'repos/{a.repository}/releases?per_page=100')
             def load(url):
                 with urllib.request.urlopen(url,timeout=30) as response:return json.load(response)
