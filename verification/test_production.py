@@ -45,19 +45,31 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory,patch.object(p,'verify',side_effect=ValueError('expired waiver')):
             with self.assertRaises(ValueError):p.prepare(directory,self.repo,'1')
             self.assertFalse((Path(directory)/'release.json').exists())
-    def test_biweekly_source_and_offweek_runtime_selection(self):
-        from datetime import date
+    def test_five_day_source_and_intervening_runtime_selection(self):
+        from datetime import date,timedelta
         version='4.0.0-dev-1-gaaaaaaaaaa-r3-qt'+('b'*16)
         url=f'https://github.com/{self.repo}/releases/download/{version}/release.json'
         release=dict(tag_name=version,draft=False,published_at='2026-11-02T00:00:00Z',assets=[dict(name='release.json',browser_download_url=url)])
         data=dict(channel='production',repository=self.repo,version=version,automated_status='PASS',upstream_sha='a'*40)
-        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,2),lambda u:data),'')
-        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,9),lambda u:data),'a'*40)
-        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,16),lambda u:data),'')
+        start=date(2026,11,2)
+        selected=[]
+        for offset in range(70):
+            today=start+timedelta(days=offset)
+            if today.weekday() not in (0,2,4):continue
+            pin=p.scheduled_pin([release],self.repo,today,lambda u:data)
+            if pin=='':selected.append(today.isoformat())
+            else:self.assertEqual(pin,'a'*40)
+        self.assertEqual(selected,[
+            '2026-11-02','2026-11-09','2026-11-13','2026-11-18','2026-11-23',
+            '2026-11-27','2026-12-02','2026-12-07','2026-12-14','2026-12-18',
+            '2026-12-23','2026-12-28','2027-01-01','2027-01-06'])
+        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,10),lambda u:data),'')
+        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,12),lambda u:data),'a'*40)
+        self.assertEqual(p.scheduled_pin([],self.repo,date(2026,11,4),lambda u:data),'')
         data['channel']='internal'
-        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,9),lambda u:data),'')
+        self.assertEqual(p.scheduled_pin([release],self.repo,date(2026,11,4),lambda u:data),'')
 
-    def test_runtime_baseline_retains_latest_production_source_even_in_source_week(self):
+    def test_runtime_baseline_retains_latest_production_source_even_on_source_update_day(self):
         version='4.0.0-dev-1-gaaaaaaaaaa-r4-qt'+('b'*16)
         url=f'https://github.com/{self.repo}/releases/download/{version}/release.json'
         release=dict(tag_name=version,draft=False,published_at='2026-11-02T00:00:00Z',
