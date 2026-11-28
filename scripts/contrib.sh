@@ -46,6 +46,15 @@ print-sdk-packages:
 MAKE
   )
   printf 'SDK platform packages: %s\n' "$system_packages"
+  # WORKAROUND(vlc 391a3bf87302): libsmb2 7.0.0 winreg-tui fails to link libtinfo.
+  # Remove when upstream fixes the contrib build; keep SMB2 and security fixes.
+  local smb2_rules=../src/smb2/rules.mak
+  if grep -Eq '^SMB2_VERSION[[:space:]]*:=[[:space:]]*7\.0\.0[[:space:]]*$' "$smb2_rules" &&
+     ! grep -Eq -- '-DENABLE_UTILS(=|:BOOL=)' "$smb2_rules" &&
+     grep -Eq '^SMB2_CONF[[:space:]]*:=[[:space:]]*-DENABLE_LIBKRB5=OFF[[:space:]]*$' "$smb2_rules"; then
+    sed -i '/^SMB2_CONF[[:space:]]*:=[[:space:]]*-DENABLE_LIBKRB5=OFF[[:space:]]*$/s/$/ -DENABLE_UTILS=OFF/' "$smb2_rules" || return 1
+    echo 'Workaround: disabled libsmb2 7.0.0 utilities'
+  fi
   stage contrib-list make "PKGS_FOUND=$system_packages" list
   stage contrib-fetch make -j"$jobs" "PKGS_FOUND=$system_packages" fetch
   stage contrib make -j"$jobs" "PKGS_FOUND=$system_packages"
