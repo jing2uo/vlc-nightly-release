@@ -20,7 +20,7 @@ on:
       diagnostics:
         description: 'Run optional GUI, audio, network, relocation and runtime diagnostics (non-blocking)'
         type: boolean
-        default: false
+        default: true
       trace_http:
         description: 'Temporary network syscall diagnostics; mandatory results unchanged'
         type: boolean
@@ -184,7 +184,7 @@ jobs:
       - name: Verify native payload in the pinned KDE Platform
         env:
           TRACE_HTTP: ${{ inputs.trace_http }}
-          DIAGNOSTICS: ${{ inputs.diagnostics }}
+          DIAGNOSTICS: ${{ github.event_name == 'schedule' || inputs.diagnostics }}
         run: |
           args=()
           if [[ "$DIAGNOSTICS" == true ]]; then args+=(--diagnostics); fi

@@ -10,8 +10,10 @@ Default `scripts/verify.sh --backend=podman --headless` runs only the core.
 `--diagnostics` adds the existing advanced suite; `--desktop`, `--external`
 and `--trace-http` also opt into diagnostics. Their failures, unavailable tools,
 missing logs and driver exceptions are recorded without affecting the core
-result. Core failures still return nonzero. CI's manual `diagnostics` input
-selects this coverage on both native runners; scheduled runs use core checks.
+result. Core failures still return nonzero. CI enables diagnostics by default
+on both native runners for scheduled and manual builds. Disable the manual
+workflow's `diagnostics` input and leave `trace_http` disabled to run core
+checks only.
 No GUI/audio/network fixture service is needed for a core run. Pair validation
 requires only named core reports, and never turns an optional FAIL into PASS.
 Signing, immutability, source/deployment/Qt identity checks and publication
