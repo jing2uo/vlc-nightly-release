@@ -165,10 +165,13 @@ immutable assets and independent publication authorization remain required.
 
 Advanced tests are optional diagnostics: GUI/QML playback, MPRIS, HLS/HTTP,
 WebM, PulseAudio, rapid OpenUri/Quit, relocation, and GnuTLS/SOFA/filesystem
-tracing. Run `scripts/verify.sh --diagnostics` (add `--desktop` for a local
-session), or enable the manual workflow's `diagnostics` input. Raw failures and
-logs remain visible with `mandatory: false`; missing diagnostic reports do not
-block releases. Optional success is not claimed when tests were not run.
+tracing. CI runs these diagnostics by default on both native architectures for
+scheduled and manual builds; disable the manual workflow's `diagnostics` input
+and leave `trace_http` disabled to run core checks only. Locally, run
+`scripts/verify.sh --diagnostics` (add `--desktop` for a local session). Raw
+failures and logs remain visible with `mandatory: false`; missing diagnostic
+reports do not block releases. Optional success is not claimed when tests were
+not run.
 
 The historical aarch64 rapid-quit waiver is no longer needed by the core gate.
 Its original policy and expiry are retained for historical report evaluation;
