@@ -334,8 +334,6 @@ jobs:
           retention-days: 30
   flatpark-notify:
     needs: release
-    # Set only after FlatPark accepts the app and associates this repository.
-    if: vars.FLATPARK_ACCEPTED == 'true'
     runs-on: ubuntu-26.04
     permissions:
       contents: read
