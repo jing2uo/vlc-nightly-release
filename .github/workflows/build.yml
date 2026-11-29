@@ -190,6 +190,10 @@ jobs:
           if [[ "$DIAGNOSTICS" == true ]]; then args+=(--diagnostics); fi
           if [[ "$TRACE_HTTP" == true ]]; then args+=(--trace-http); fi
           scripts/verify.sh --backend=podman --headless "${args[@]}"
+      - name: Write verification summary
+        if: always()
+        continue-on-error: true
+        run: python3 .github/verification-summary.py "work/dist/verification-$ARCH.json" "$ARCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.compile.outcome == 'success'
         with:
