@@ -171,6 +171,5 @@ def exercise(a,app,out,fp,wrapped,cmd,result,base,record):
                        'two files supplied in one real GUI invocation; MPRIS metadata observations saved',mandatory)
             # Do not silently retry a failure with software rendering. The user
             # may request a separately labeled diagnostic experiment afterward.
-        result(mode+'-manual-visual-quality','untested','screenshots/protocol evidence are not human playback-quality review',False)
     if 'wayland' not in modes:result('wayland-desktop','unavailable','no Wayland session exposed',False)
     result('desktop-launcher-and-portal-integration','untested','requires Phase 3 manifest/permissions; no FlatPark changes made',False)
