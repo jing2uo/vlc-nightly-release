@@ -64,18 +64,20 @@ def exercise(a,app,out,fp,wrapped,cmd,result,base,record):
     external=[('https-mp4','https://media.w3.org/2010/05/sintel/trailer.mp4'),
               ('https-hls','https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')]
     endpoints=[]
-    if a.external:
-        for label,url in external:
-            file=out/(label+'-reachability.log')
+    for label,url in external:
+        file=out/(label+'-reachability.log')
+        try:
             r=subprocess.run(['curl','--head','--fail','--location','--connect-timeout','10','--max-time','25',
                               '--no-progress-meter',url],capture_output=True,text=True)
-            file.write_text(r.stdout+r.stderr)
-            if r.returncode:
-                result(label+'-reachability','unavailable',f'curl exit {r.returncode}; server/network unavailable',False)
-            else:
-                result(label+'-reachability','pass',url,False);endpoints.append((label,url))
-    else:
-        for label,_ in external:result(label,'skipped','external networking is an environment-dependent test; not requested',False)
+        except OSError as e:
+            file.write_text(str(e)+'\n')
+            result(label+'-reachability','unavailable',str(e),False)
+            continue
+        file.write_text(r.stdout+r.stderr)
+        if r.returncode:
+            result(label+'-reachability','unavailable',f'curl exit {r.returncode}; server/network unavailable',False)
+        else:
+            result(label+'-reachability','pass',url,False);endpoints.append((label,url))
     # Test-only privacy/profile flags avoid modal first-run prompts; no renderer
     # workaround or production configuration is applied.
     for mode in modes:

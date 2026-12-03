@@ -7,8 +7,9 @@ architecture/dependencies/symbol resolution, Qt ABI/runtime compatibility,
 startup/version/plugins and H.264/AAC decoding remain mandatory.
 
 Default `scripts/verify.sh --backend=podman --headless` runs only the core.
-`--diagnostics` adds the existing advanced suite; `--desktop`, `--external`
-and `--trace-http` also opt into diagnostics. Their failures, unavailable tools,
+`--diagnostics` adds the advanced suite, including optional external HTTPS
+MP4/HLS playback checks; `--desktop`, `--external` and `--trace-http` also opt
+into diagnostics. Their failures, unavailable tools,
 missing logs and driver exceptions are recorded without affecting the core
 result. Core failures still return nonzero. CI enables diagnostics by default
 on both native runners for scheduled and manual builds. Disable the manual
@@ -41,8 +42,8 @@ for deeper behavioral investigation; hashes alone do not prove runtime behavior.
 scripts/verify.sh --backend=podman --headless
 # Optional headless diagnostics.
 scripts/verify.sh --backend=podman --headless --diagnostics
-# Real local desktop and external HTTPS diagnostics.
-scripts/verify.sh --backend=host --desktop --external
+# Real local desktop diagnostics (including external HTTPS).
+scripts/verify.sh --backend=host --desktop
 # Lightweight regression suite; no VLC compilation.
 python3 -m unittest discover -s verification -p 'test_*.py'
 # Pair validation: inputs.json, both archives and matching reports in one directory.
