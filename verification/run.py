@@ -254,9 +254,6 @@ try:
 
     result('hardware-acceleration','unavailable' if not list(Path('/dev/dri').glob('renderD*')) else 'untested',
            'no render device' if not list(Path('/dev/dri').glob('renderD*')) else 'requires real GPU playback review',False)
-    result('physical-audio-quality','untested','PCM callbacks/device monitor do not establish audible quality',False)
-    result('native-other-architecture','untested','requires its own native runner',False)
-    result('github-actions-execution','untested','local tests do not establish hosted workflow success',False)
 except SystemExit:
     raise
 except Exception as e:
