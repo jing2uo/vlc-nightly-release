@@ -36,13 +36,13 @@ build_contrib() {
   # Keep the target SDK's coherent desktop platform graph. In particular old
   # contrib GLib/X11 .pc files must not shadow Pango/Cairo's newer requirements.
   # Only packages actually detected by upstream as available in the SDK qualify.
-  # Codecs, containers, networking and multimedia rendering libraries are not in
-  # this allowlist: they and their remaining dependencies build from source.
+  # Keep glslang with the SDK's shared SPIRV library so libplacebo uses matching
+  # headers and libraries. Build remaining multimedia dependencies from source.
   pkg-config --exists glib-2.0 gthread-2.0 gobject-2.0 libffi pangocairo
   local system_packages
   system_packages=$(make -s -f Makefile -f - print-sdk-packages <<'MAKE'
 print-sdk-packages:
-	@echo $(sort $(filter glib ffi fontconfig freetype2 harfbuzz fribidi libxml2 cairo pixman pango iconv gettext xproto xcb-proto xcb xau xorg-macros pthread-stubs wayland wayland-protocols wayland-scanner vulkan-headers vulkan-loader egl opengl,$(PKGS_FOUND)))
+	@echo $(sort $(filter glib ffi fontconfig freetype2 harfbuzz fribidi libxml2 cairo pixman pango iconv gettext xproto xcb-proto xcb xau xorg-macros pthread-stubs wayland wayland-protocols wayland-scanner vulkan-headers vulkan-loader egl opengl glslang,$(PKGS_FOUND)))
 MAKE
   )
   printf 'SDK platform packages: %s\n' "$system_packages"
