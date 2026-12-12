@@ -14,7 +14,8 @@ first, and go to VideoLAN only with a bug you've confirmed upstream.
 
 ## Releases
 
-Each release is tagged `<series>-<date>` (e.g. `4.0-20261212`) and contains:
+Each release is tagged `<series>-<date>` (e.g. `4.0-20261212`); only the two newest
+are kept. A release contains:
 
 | File | |
 |---|---|

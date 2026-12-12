@@ -18,3 +18,10 @@ NOTES
 gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
   --title "VLC nightly $tag" --notes-file notes.md \
   ./*.tar.zst SHA256SUMS release.json inputs.json verification-x86_64.json verification-aarch64.json
+# Keep the newest two releases: the current one, and the previous one so the
+# FlatPark pin stays downloadable until its next update picks up the new tag.
+gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --json tagName,publishedAt \
+  --jq 'sort_by(.publishedAt) | reverse | .[2:][] | .tagName' |
+while read -r old; do
+  gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+done
