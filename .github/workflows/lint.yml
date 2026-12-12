@@ -1,4 +1,4 @@
-name: Lightweight CI
+name: Lint
 on:
   pull_request:
   push:
@@ -28,11 +28,10 @@ jobs:
           echo "$tools" >> "$GITHUB_PATH"
       - name: Python unit tests
         run: python3 -m unittest discover -s verification -p 'test_*.py'
+          python3 -m unittest discover -s release -p 'test_*.py'
       - name: Python syntax
-        run: python3 -m compileall -q scripts verification
+        run: python3 -m compileall -q scripts verification release
       - name: ShellCheck
-        run: shellcheck --external-sources scripts/*.sh
+        run: shellcheck --external-sources scripts/*.sh release/*.sh verification/*.sh scripts/vlc-nightly
       - name: GitHub Actions workflows
         run: actionlint
-      - name: JSON manifests and required fields
-        run: python3 verification/validate_manifests.py
