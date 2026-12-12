@@ -21,9 +21,6 @@ def release_identity(snapshots):
     if set(snapshots)!={'x86_64','aarch64'}:raise ValueError('both native target Qt identities are required')
     return digest({arch:identity(value) for arch,value in snapshots.items()})
 
-def artifact_version(version,revision,snapshots):
-    return f'{version}-r{revision}-qt{release_identity(snapshots)[:16]}'
-
 def validate_snapshot(snapshot):
     if set(snapshot['sdk']['private_headers'])!=set(PRIVATE_HEADERS):
         raise ValueError('incomplete Qt private-header identity')
