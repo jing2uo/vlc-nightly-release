@@ -27,7 +27,8 @@ jobs:
           tar -xJf shellcheck.tar.xz --strip-components=1 shellcheck-v0.11.0/shellcheck
           echo "$tools" >> "$GITHUB_PATH"
       - name: Python unit tests
-        run: python3 -m unittest discover -s verification -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s verification -p 'test_*.py'
           python3 -m unittest discover -s release -p 'test_*.py'
       - name: Python syntax
         run: python3 -m compileall -q scripts verification release
