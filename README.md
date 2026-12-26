@@ -35,7 +35,7 @@ compares them with the latest release:
 
 - **VLC source**: current master if the latest release is 5 or more days old,
   otherwise the commit that release used.
-- **Runtime**: KDE SDK/Platform 6.11 from Flathub. VLC's Qt GUI uses private Qt
+- **Runtime**: KDE SDK/Platform 6.12 from Flathub. VLC's Qt GUI uses private Qt
   API, so a content hash of the runtime's Qt libraries, private headers, QML
   modules and plugins is part of the inputs.
 - **Recipe**: everything under `scripts/`, `patches/` and `container/`.

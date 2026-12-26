@@ -12,6 +12,6 @@ podman build -t localhost/vlc-nightly-builder -f "$root/container/Containerfile"
 exec podman run --rm --userns=keep-id --cap-drop=ALL \
   --security-opt 'unmask=/proc/*' --security-opt label=disable \
   --volume "$root:/recipe:ro" --volume "$work:/work" \
-  --env KDE_BRANCH="${KDE_BRANCH:-6.11}" --env JOBS="${JOBS:-2}" \
+  --env KDE_BRANCH="${KDE_BRANCH:-6.12}" --env JOBS="${JOBS:-2}" \
   --env GITHUB_SHA="${GITHUB_SHA:-local}" \
   localhost/vlc-nightly-builder "$@"
