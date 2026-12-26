@@ -1,0 +1,13 @@
+diff --git a/modules/video_output/wayland/input.c b/modules/video_output/wayland/input.c
+--- a/modules/video_output/wayland/input.c
++++ b/modules/video_output/wayland/input.c
+@@ -213,6 +213,9 @@ static const struct wl_pointer_listener pointer_cbs =
+ #ifdef WL_POINTER_AXIS_RELATIVE_DIRECTION_SINCE_VERSION
+     NULL, /* We don't support axis_relative_direction for now */
+ #endif
++#ifdef WL_POINTER_WARP_SINCE_VERSION
++    NULL, /* We don't support warp for now */
++#endif
+ };
+ 
+ static void pointer_create(struct seat_data *sd)
